@@ -1,79 +1,82 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Locations | The Lehigh Leaf Collection</title>
+  <title>Locations | The Lehigh Leaf Collection</title>
 
-    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Leaflet map styling -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
 </head>
 
 <body>
 
-    <!-- HEADER -->
-    <header class="site-header">
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      THE LEHIGH LEAF COLLECTION
+    </a>
 
-        <a href="index.html" class="logo">
-            THE LEHIGH LEAF COLLECTION
-            <span>A BOTANICAL ARCHIVE</span>
-        </a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="collection.html">Collection</a>
+      <a href="locations.html">Locations</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
 
-        <nav class="main-nav">
-            <a href="index.html">Home</a>
-            <a href="collection.html">Collection</a>
-            <a href="locations.html">Locations</a>
-            <a href="about.html">About</a>
-        </nav>
+  <main>
 
-    </header>
+    <section class="locations-section">
 
-    <main>
+      <div class="section-heading">
+        <p class="section-eyebrow">EXPLORE THE CAMPUS</p>
 
-        <!-- LOCATIONS INTRODUCTION -->
-        <section class="locations-section">
+        <h1>Collection Locations</h1>
 
-            <p class="section-eyebrow">CAMPUS LANDSCAPE</p>
+        <p>
+          Discover where the leaves in our collection
+          were found throughout Lehigh University.
+        </p>
+      </div>
 
-            <h2>Where They Were Found</h2>
+      <div class="map-introduction">
+        <h2>A Map of Our Specimens</h2>
 
-            <p>
-                Discover the places around Lehigh University
-                where the collected leaves were found.
-            </p>
+        <p>
+          Each leaf marks a place where a specimen
+          was collected. Select a leaf to learn more.
+        </p>
+      </div>
 
-            <!-- FEATURED COLLECTION LOCATION -->
-            <div class="location-placeholder">
+      <div class="map-container">
+        <div id="leaf-map"></div>
+      </div>
 
-                <h3>Farrington Square</h3>
+      <p class="map-caption">
+        Click on a leaf photograph to explore its specimen.
+      </p>
 
-                <p>
-                    Near the dorm building, Bethlehem, Pennsylvania.
-                </p>
+    </section>
 
-                <span>
-                    Collection site for Specimen 01.
-                </span>
+  </main>
 
-            </div>
+  <footer class="site-footer">
+    <p>THE LEHIGH LEAF COLLECTION</p>
+    <p>A digital botanical archive of Lehigh University.</p>
+  </footer>
 
-        </section>
+  <!-- Leaflet map library -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
-
-        <p>THE LEHIGH LEAF COLLECTION</p>
-
-        <span>A digital collection of Lehigh leaves.</span>
-
-        <span>
-            Lehigh University · Bethlehem, Pennsylvania
-        </span>
-
-    </footer>
+  <!-- Main website JavaScript -->
+  <script src="script.js"></script>
 
 </body>
 </html>
