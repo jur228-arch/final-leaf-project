@@ -1,4 +1,3 @@
-
 // IMAGE SOURCE
 const githubImage = (number) => {
   const fileNumber = String(number).padStart(2, "0");
@@ -11,78 +10,100 @@ const githubImage = (number) => {
 // SPECIMEN COLLECTION DATABASE
 // ==========================================
 
+
 const leaves = [
   {
     number: 1,
     name: "Birch / Hophornbeam",
     botanical: "Betula / Ostrya",
-    location: "Near Farrington Square, by the dorm building",
+    location: "Farrington Square, near D Lounge",
+    lat: 40.609463,
+    lng: -75.377302,
     description: "A leaf from the birch family, with its identification narrowed to birch or hophornbeam."
   },
   {
     number: 2,
     name: "Maple Tree",
     botanical: "Acer",
-    location: "Location not recorded",
+    location: "Near Christmas-Saucon Hall/Annex, along the surrounding campus grounds",
+    lat: 40.607874,
+    lng: -75.376916,
     description: "A leaf from the maple genus, Acer, which includes a variety of deciduous trees."
   },
   {
     number: 3,
     name: "Red Maple",
     botanical: "Acer rubrum",
-    location: "Location not recorded",
+    location: "Near Zoellner Arts Center, by the outdoor sculpture/courtyard",
+    lat: 40.607813,
+    lng: -75.373536,
     description: "A red maple leaf, identified as Acer rubrum, a deciduous tree known for its seasonal foliage."
   },
   {
     number: 4,
     name: "Eastern Redbud",
     botanical: "Cercis canadensis",
-    location: "Location not recorded",
+    location: "Near Singleton dorm building, toward the back of the building",
+    lat: 40.604500,
+    lng: -75.379086,
     description: "Recognized by its characteristic heart-shaped leaf, the Eastern Redbud is a deciduous tree native to eastern North America."
   },
   {
     number: 5,
     name: "Asian Bittersweet",
     botanical: "Celastrus orbiculatus",
-    location: "Location not recorded",
+    location: "Near Development Annex House, along Brodhead Avenue",
+    lat: 40.605665,
+    lng: -75.381145,
     description: "An invasive woody vine or shrub with rounded leaves and a climbing growth habit."
   },
   {
     number: 6,
     name: "Japanese Zelkova / American Elm",
     botanical: "Zelkova / Ulmus",
-    location: "Location not recorded",
+    location: "Near Lehigh Risk Management, 616 Brodhead Avenue",
+    lat: 40.606594,
+    lng: -75.381038,
     description: "An elm-family leaf identified as either Japanese Zelkova or American Elm."
   },
   {
     number: 7,
     name: "Northern Red Oak / Pin Oak",
     botanical: "Quercus rubra / Quercus palustris",
-    location: "Location not recorded",
+    location: "Near Alumni Memorial Building, on the landscaped grounds by the steps",
+    lat: 40.606899,
+    lng: -75.380939,
     description: "A leaf from the red oak group, with identification narrowed to Northern Red Oak or Pin Oak."
   },
   {
     number: 8,
     name: "American Sweetgum",
     botanical: "Liquidambar styraciflua",
-    location: "Location not recorded",
+    location: "Wooded area between Brodhead Avenue and Memorial Drive West, near Alumni Memorial Building",
+    lat: 40.607628,
+    lng: -75.380373,
     description: "An American Sweetgum leaf displaying the yellow phase of its autumn foliage."
   },
   {
     number: 9,
     name: "Dawn Redwood",
     botanical: "Metasequoia glyptostroboides",
-    location: "Location not recorded",
+    location: "Near Packer Memorial Church",
+    lat: 40.607946,
+    lng: -75.377600,
     description: "A deciduous conifer sprig with opposite-arranged needles, characteristic of Dawn Redwood."
   },
   {
     number: 10,
     name: "Pin Oak / Scarlet Oak",
     botanical: "Quercus palustris / Quercus coccinea",
-    location: "Location not recorded",
+    location: "Near FML Library (Fairchild-Martindale Library), by the outdoor seating area",
+    lat: 40.608662,
+    lng: -75.378225,
     description: "A deeply lobed leaf from the red oak group, identified as Pin Oak or Scarlet Oak."
   }
 ];
+
 
 
 // ==========================================
@@ -233,4 +254,79 @@ if (nextButton) {
 
     detailImage.removeAttribute("src");
   }
+}
+
+
+// 
+// LOCATIONS PAGE - INTERACTIVE LEAF MAP
+// Map library: Leaflet
+// Map tiles: OpenStreetMap
+// 
+
+const leafMapElement = document.getElementById("leaf-map");
+
+if (leafMapElement && typeof L !== "undefined") {
+
+  // Initialize map centered on Lehigh University
+  const leafMap = L.map("leaf-map").setView(
+    [40.6075, -75.3780],
+    16
+  );
+
+  // OpenStreetMap map tiles
+  L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+      attribution: "&copy; OpenStreetMap contributors",
+      maxZoom: 19
+    }
+  ).addTo(leafMap);
+
+
+  // Create a marker for every leaf in the collection
+  leaves.forEach((leaf) => {
+
+    const leafIcon = L.divIcon({
+      className: "leaf-map-marker",
+
+      html: `
+        <img
+          src="${githubImage(leaf.number)}"
+          alt="${leaf.name}"
+          title="${leaf.name}"
+        >
+      `,
+
+      iconSize: [54, 54],
+      iconAnchor: [27, 27],
+      popupAnchor: [0, -25]
+    });
+
+
+    // Add leaf marker using its saved coordinates
+    L.marker(
+      [leaf.lat, leaf.lng],
+      { icon: leafIcon }
+    )
+      .addTo(leafMap)
+
+      // Display specimen information when marker is clicked
+      .bindPopup(`
+        <div class="leaf-popup">
+
+          <h3>${leaf.name}</h3>
+
+          <p><em>${leaf.botanical}</em></p>
+
+          <p>${leaf.location}</p>
+
+          <a href="specimen.html?leaf=${leaf.number}">
+            View Specimen
+          </a>
+
+        </div>
+      `);
+
+  });
+
 }
