@@ -650,3 +650,130 @@ input {
     height: 36px;
   }
 }
+
+
+/* ==========================================
+   LOCATIONS PAGE - INTERACTIVE MAP
+========================================== */
+
+.locations-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 65px 30px 85px;
+}
+
+.locations-section .section-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 45px;
+}
+
+.locations-section .section-heading h1 {
+  color: #502D0E;
+  font-size: clamp(2.4rem, 5vw, 3.5rem);
+  margin: 15px 0;
+}
+
+.locations-section .section-heading p:last-child {
+  color: #827969;
+  line-height: 1.8;
+}
+
+.map-introduction {
+  margin-bottom: 20px;
+}
+
+.map-introduction h2 {
+  color: #502D0E;
+  font-size: 1.7rem;
+  margin-bottom: 10px;
+}
+
+.map-introduction p {
+  color: #827969;
+  line-height: 1.7;
+}
+
+.map-container {
+  width: 100%;
+  height: 560px;
+  border: 1px solid #DED4C2;
+  overflow: hidden;
+  background: #F8F3E8;
+}
+
+#leaf-map {
+  width: 100%;
+  height: 100%;
+}
+
+.map-caption {
+  text-align: center;
+  color: #827969;
+  font-size: 0.85rem;
+  margin-top: 15px;
+}
+
+
+/* Leaf photograph markers */
+
+.leaf-map-marker {
+  background: transparent;
+  border: none;
+}
+
+.leaf-map-marker img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  padding: 4px;
+  background: #F8F3E8;
+  border: 2px solid #502D0E;
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.leaf-map-marker img:hover {
+  transform: scale(1.15);
+}
+
+
+/* Leaf information popup */
+
+.leaf-popup {
+  min-width: 160px;
+  color: #35200F;
+  font-family: Georgia, serif;
+}
+
+.leaf-popup h3 {
+  color: #502D0E;
+  margin-bottom: 8px;
+}
+
+.leaf-popup p {
+  margin: 7px 0;
+  line-height: 1.5;
+}
+
+.leaf-popup a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #502D0E;
+  font-weight: bold;
+}
+
+
+@media (max-width: 700px) {
+
+  .locations-section {
+    padding: 45px 18px 60px;
+  }
+
+  .map-container {
+    height: 430px;
+  }
+
+}
