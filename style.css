@@ -777,3 +777,219 @@ input {
   }
 
 }
+
+
+/* ==========================================
+   ABOUT PAGE
+========================================== */
+
+.about-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 65px 30px 85px;
+}
+
+.about-heading {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 65px;
+}
+
+.about-heading h1 {
+  color: #502D0E;
+  font-size: clamp(2.5rem, 5vw, 3.6rem);
+  margin: 15px 0;
+}
+
+.about-heading > p:last-child {
+  color: #827969;
+  line-height: 1.8;
+}
+
+
+/* FEATURED LEAF */
+
+.featured-leaf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+  padding: 35px;
+  background: #F5E9AD;
+  margin-bottom: 100px;
+}
+
+.featured-leaf-image {
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F8F3E8;
+}
+
+.featured-leaf-image img {
+  width: 100%;
+  height: 350px;
+  object-fit: contain;
+  padding: 25px;
+}
+
+.featured-leaf-info h2 {
+  color: #502D0E;
+  font-size: 2.3rem;
+  margin: 15px 0 8px;
+}
+
+.featured-botanical {
+  color: #827969;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.featured-leaf-info > p:not(.section-eyebrow):not(.featured-botanical) {
+  color: #35200F;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.featured-leaf-info .primary-button {
+  display: inline-block;
+  margin-top: 15px;
+}
+
+
+/* FUN FACTS */
+
+.leaf-facts-section {
+  margin-bottom: 100px;
+}
+
+.facts-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.facts-heading h2 {
+  color: #502D0E;
+  font-size: 2.3rem;
+  margin: 12px 0;
+}
+
+.facts-heading > p:last-child {
+  color: #827969;
+  line-height: 1.7;
+}
+
+.leaf-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.leaf-fact-card {
+  background: #FFFFFF;
+  border: 1px solid #DED4C2;
+}
+
+.fact-image {
+  height: 260px;
+  background: #F8F3E8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fact-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 20px;
+}
+
+.fact-content {
+  padding: 25px;
+}
+
+.fact-number {
+  color: #827969;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.fact-content h3 {
+  color: #502D0E;
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.fact-content > p:not(.fact-number) {
+  color: #827969;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.fact-content a {
+  color: #502D0E;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.fact-content a:hover {
+  text-decoration: underline;
+}
+
+
+/* EXPLORE COLLECTION */
+
+.about-explore {
+  text-align: center;
+  padding: 55px 25px;
+  background: #F8F3E8;
+  border-top: 1px solid #DED4C2;
+}
+
+.about-explore h2 {
+  color: #502D0E;
+  font-size: 2rem;
+  margin: 15px 0;
+}
+
+.about-explore > p:not(.section-eyebrow) {
+  color: #827969;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+
+/* RESPONSIVE ABOUT PAGE */
+
+@media (max-width: 750px) {
+
+  .about-section {
+    padding: 45px 18px 60px;
+  }
+
+  .featured-leaf {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 20px;
+    margin-bottom: 70px;
+  }
+
+  .featured-leaf-image,
+  .featured-leaf-image img {
+    height: 280px;
+    min-height: 280px;
+  }
+
+  .leaf-facts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .facts-heading h2 {
+    font-size: 1.8rem;
+  }
+
+}
+
