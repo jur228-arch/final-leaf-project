@@ -1,5 +1,4 @@
 
-
 :root {
   --brown: #502D0E;
   --dark-brown: #35200F;
@@ -110,10 +109,11 @@ input {
 
 .hero h1 {
   margin: 25px 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: clamp(58px, 7vw, 100px);
-  line-height: 0.95;
-  font-weight: normal;
-  letter-spacing: -4px;
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 .hero-description {
