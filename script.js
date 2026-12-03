@@ -1,3 +1,4 @@
+<!-- AI Helped with everything -->
 // IMAGE SOURCE
 const githubImage = (number) => {
   const fileNumber = String(number).padStart(2, "0");
